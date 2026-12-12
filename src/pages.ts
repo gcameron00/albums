@@ -231,9 +231,8 @@ ${
     {
       nav: "albums",
       description: `${a.title} by ${a.artist}${a.year ? ` (${a.year})` : ""}: worth playing from start to finish.`,
-      head: og
-        ? `\n    <meta property="og:title" content="${e(`${a.title} – ${a.artist}`)}">\n    <meta property="og:image" content="${e(og)}">`
-        : "",
+      ogTitle: `${a.title} – ${a.artist}`,
+      ogImage: og ?? undefined,
     },
   );
 }
