@@ -136,6 +136,31 @@ describe("album page", () => {
   });
 });
 
+describe("icons and link previews", () => {
+  it("links the home-screen icon and manifest, and uses the share image by default", async () => {
+    const { text } = await setup();
+    const html = await text("/about");
+    expect(html).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png">');
+    expect(html).toContain('<link rel="manifest" href="/manifest.webmanifest">');
+    expect(html).toContain('<meta property="og:title" content="About – Albums">');
+    expect(html).toContain('<meta property="og:image" content="https://albums.gcameron.com/assets/og.png">');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+  });
+
+  it("uses the cover on album pages, once", async () => {
+    const { text, ids } = await setup();
+    const html = await text(`/albums/${ids["665404621"]}`);
+    expect(html).toContain('<meta property="og:title" content="Violator – Depeche Mode">');
+    expect(html.match(/property="og:image"/g)).toHaveLength(1);
+    expect(html).not.toContain("/assets/og.png");
+  });
+
+  it("falls back to the share image for an album without artwork", async () => {
+    const { text, ids } = await setup();
+    expect(await text(`/albums/${ids["9"]}`)).toContain('content="https://albums.gcameron.com/assets/og.png"');
+  });
+});
+
 describe("about and API", () => {
   it("serves the about page", async () => {
     const { get } = await setup();

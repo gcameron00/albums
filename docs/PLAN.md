@@ -286,7 +286,8 @@ src/
   mcpApp.ts       MCP App: the cover view (ui:// resource, HTML and CSP)
   format.ts, html.ts
 migrations/       D1 schema
-public/assets/    CSS, JS, favicon
+public/           apple-touch-icon.png, favicon.ico, manifest.webmanifest
+public/assets/    CSS, JS, icons (icon.svg is the master), og.png share image
 test/             vitest (in-memory SQLite D1, hand-written Apple fixtures)
 docs/             PLAN.md, SHORTCUT.md
 ```

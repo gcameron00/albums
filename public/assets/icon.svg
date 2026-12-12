@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Albums</title>
+  <rect width="512" height="512" fill="#b4321e"/>
+  <!-- Record, half out of its sleeve -->
+  <g transform="translate(334 256)">
+    <circle r="126" fill="#1c1b1a"/>
+    <g fill="none" stroke="#3b3835" stroke-width="2.5">
+      <circle r="112"/>
+      <circle r="98"/>
+      <circle r="84"/>
+      <circle r="70"/>
+    </g>
+    <circle r="44" fill="#e9a23b"/>
+    <circle r="6" fill="#1c1b1a"/>
+  </g>
+  <!-- Sleeve -->
+  <rect x="58" y="128" width="262" height="262" rx="8" fill="#1c1b1a" fill-opacity="0.22"/>
+  <rect x="52" y="122" width="262" height="262" rx="8" fill="#f6f1e9"/>
+  <circle cx="183" cy="253" r="72" fill="#b4321e"/>
+  <path d="M111 253 A72 72 0 0 0 255 253 Z" fill="#1c1b1a"/>
+</svg>
