@@ -43,6 +43,13 @@ database_name = "albums"
 database_id = "b53e925c-42c1-4820-bd69-070075766207"
 migrations_dir = "migrations"
 
+# Workers Logs: one log per request plus anything written with console.*, kept
+# 7 days. The preview twin is under [previews].
+[observability.logs]
+enabled = true
+invocation_logs = true
+head_sampling_rate = 1
+
 # Worker Previews: branch builds run `npm run preview`, which applies D1
 # migrations to the preview database and then runs `wrangler preview`.
 # Previews never touch production data. The migrations target lives in
@@ -60,3 +67,9 @@ APPLE_KEY_ID = ""
 binding = "DB"
 database_name = "albums-preview"
 database_id = "934a0dc8-be92-4cbb-b591-dc8984508e91"
+
+# Logs for Previews, kept separate from production's.
+[previews.observability.logs]
+enabled = true
+invocation_logs = true
+head_sampling_rate = 1
