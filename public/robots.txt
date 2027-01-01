@@ -1,0 +1,6 @@
+# The list can be searched, filtered and sorted, which gives the same albums at
+# a great many addresses. Crawlers get the plain list, its pages and the album
+# pages, and nothing else with a query string.
+User-agent: *
+Allow: /?page=
+Disallow: /*?
