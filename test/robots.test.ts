@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseListQuery, queryParams } from "../src/catalog.ts";
 
-const rules = readFileSync(new URL("../public/robots.txt", import.meta.url), "utf8")
+const rules = readFileSync(join(import.meta.dirname, "../public/robots.txt"), "utf8")
   .split("\n")
   .map((line) => line.match(/^(Allow|Disallow): (\S+)$/))
   .filter((m) => m !== null)
