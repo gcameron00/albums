@@ -69,5 +69,5 @@ addresses, and give each set of filters one address.**
   the order of clicking makes no difference.
 - **Check:** Request `/robots.txt` and expect 200 with the rule in it. Choose two
   filters in both orders and expect the same address.
-- **In this repo:** `queryParams` in `src/catalog.ts` always gives the
-  parameters in one order. There is no robots.txt yet.
+- **In this repo:** `public/robots.txt`, and `queryParams` in `src/catalog.ts`
+  always gives the parameters in one order.
